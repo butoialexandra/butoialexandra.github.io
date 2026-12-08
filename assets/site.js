@@ -1,19 +1,5 @@
-// =============================================================
-// site.js — Mobile nav, dark mode, publication filter, toggles,
-//           scroll effects, copy bibtex, back-to-top
-// =============================================================
-
 (function () {
   'use strict';
-
-  // Icons come from the inline sprite in _includes/icons.svg
-  function iconHTML(name) {
-    return '<svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-' + name + '"></use></svg>';
-  }
-  function setIcon(svg, name) {
-    var use = svg && svg.querySelector('use');
-    if (use) use.setAttribute('href', '#icon-' + name);
-  }
 
   // ----- Mobile Navigation -----
 
@@ -31,29 +17,6 @@
         navMenu.classList.remove('show');
         navToggler.setAttribute('aria-expanded', 'false');
       }
-    });
-  }
-
-  // ----- Dark Mode Toggle -----
-
-  var toggle = document.getElementById('darkModeToggle');
-  var icon = document.getElementById('themeIcon');
-
-  function updateIcon() {
-    if (!icon) return;
-    var theme = document.documentElement.getAttribute('data-bs-theme');
-    setIcon(icon, theme === 'dark' ? 'moon' : 'sun');
-  }
-
-  if (toggle) {
-    updateIcon();
-
-    toggle.addEventListener('click', function () {
-      var current = document.documentElement.getAttribute('data-bs-theme');
-      var next = current === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-bs-theme', next);
-      localStorage.setItem('theme', next);
-      updateIcon();
     });
   }
 
