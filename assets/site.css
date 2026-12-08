@@ -1,6 +1,6 @@
 .navbar .container {max-width:var(--container-max)}
 section[id] {scroll-margin-top:5rem}
-#news {margin-top:var(--space-6)}
+#news {margin-top:var(--space-6);text-align:left}
 #news h2 {margin-top:0;font-size:1.125rem}
 .main-column {min-width:0}
 .main-column > section + section {margin-top:var(--space-8)}
